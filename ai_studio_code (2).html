@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoonScans | Premium Manga Reader</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="glass">
+        <div class="logo">MOONSCANS</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="#">Explore</a>
+            <a href="admin.html">Library</a>
+            <div class="search-bar glass" style="padding: 5px 15px; border-radius: 20px; display: flex; align-items: center;">
+                <i class="fas fa-search" style="font-size: 0.8rem; margin-right: 10px; color: var(--text-dim);"></i>
+                <input type="text" placeholder="Search manga..." style="background:none; border:none; color:white; outline:none; width: 150px;">
+            </div>
+            <a href="auth.html"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero">
+        <!-- Injected by main.js -->
+    </header>
+
+    <main class="container">
+        <section>
+            <div class="section-title">
+                <h2>Trending Now</h2>
+                <a href="#" style="color: var(--accent); font-size: 0.9rem;">View All</a>
+            </div>
+            <div class="manga-grid" id="trendingGrid">
+                <!-- Injected by main.js -->
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title">
+                <h2>Latest Updates</h2>
+            </div>
+            <div class="manga-grid" id="latestGrid">
+                <!-- Injected by main.js -->
+            </div>
+        </section>
+    </main>
+
+    <div class="bottom-nav glass">
+        <a href="index.html" style="color: var(--accent)"><i class="fas fa-home"></i></a>
+        <a href="#"><i class="fas fa-compass"></i></a>
+        <a href="#"><i class="fas fa-bookmark"></i></a>
+        <a href="auth.html"><i class="fas fa-user"></i></a>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

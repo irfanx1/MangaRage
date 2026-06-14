@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Details | MoonScans</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="glass"><div class="logo" onclick="location.href='index.html'">MOONSCANS</div></nav>
+
+    <div id="detailContent">
+        <!-- Dynamic Content -->
+    </div>
+
+    <script src="js/data.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const manga = MOCK_DATA.find(m => m.id == params.get('id')) || MOCK_DATA[0];
+
+        document.getElementById('detailContent').innerHTML = `
+            <img src="${manga.banner}" class="detail-banner">
+            <div class="container">
+                <div class="detail-header">
+                    <img src="${manga.cover}" class="detail-poster">
+                    <div class="detail-info">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 10px;">${manga.title}</h1>
+                        <div style="display:flex; gap:10px; margin-bottom:20px;">
+                            ${manga.genre.map(g => `<span class="glass" style="padding: 5px 15px; border-radius: 20px; font-size:0.8rem;">${g}</span>`).join('')}
+                        </div>
+                        <p style="color: var(--text-dim); max-width: 800px;">${manga.description}</p>
+                        <div style="margin-top: 30px; display:flex; gap:15px;">
+                            <button onclick="location.href='reader.html?manga=${manga.id}&ch=0'" style="background: var(--accent); border:none; padding:15px 40px; border-radius:10px; color:white; font-weight:bold; cursor:pointer;">START READING</button>
+                            <button class="glass" style="padding:15px 20px; border-radius:10px; color:white;"><i class="far fa-bookmark"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 60px;">
+                    <h3>Chapters (${manga.chapters.length})</h3>
+                    <div style="margin-top: 20px; display: grid; gap: 10px;">
+                        ${manga.chapters.map((ch, idx) => `
+                            <div class="glass" onclick="location.href='reader.html?manga=${manga.id}&ch=${idx}'" style="padding: 20px; border-radius:12px; display:flex; justify-content:space-between; cursor:pointer; transition: 0.3s hover;">
+                                <span>${ch.title}</span>
+                                <span style="color: var(--text-dim); font-size:0.8rem;">${ch.date}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+    </script>
+</body>
+</html>

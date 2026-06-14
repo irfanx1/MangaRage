@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | MoonScans</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div style="display:flex;">
+        <aside class="glass" style="width: 250px; height: 100vh; padding: 30px;">
+            <div class="logo">MOON ADMIN</div>
+            <ul style="list-style:none; margin-top: 40px; display:grid; gap: 20px;">
+                <li><i class="fas fa-chart-line"></i> Analytics</li>
+                <li style="color: var(--accent)"><i class="fas fa-book"></i> Manage Manga</li>
+                <li><i class="fas fa-upload"></i> Upload</li>
+                <li><i class="fas fa-users"></i> Users</li>
+            </ul>
+        </aside>
+        <main style="flex:1; padding: 40px;">
+            <h1>Content Management</h1>
+            <div class="glass" style="margin-top: 30px; padding: 20px; border-radius: 15px;">
+                <table style="width:100%; text-align:left; border-collapse:collapse;">
+                    <thead style="border-bottom: 1px solid var(--border);">
+                        <tr>
+                            <th style="padding: 15px;">Manga Title</th>
+                            <th>Status</th>
+                            <th>Chapters</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTable">
+                        <!-- Filled by script -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="js/data.js"></script>
+    <script>
+        document.getElementById('adminTable').innerHTML = MOCK_DATA.map(m => `
+            <tr>
+                <td style="padding: 15px;">${m.title}</td>
+                <td><span style="color: ${m.status === 'Ongoing' ? '#10b981' : '#ef4444'}">${m.status}</span></td>
+                <td>${m.chapters.length}</td>
+                <td><button class="glass" style="padding: 5px 15px; border-radius: 5px; color: white;">Edit</button></td>
+            </tr>
+        `).join('');
+    </script>
+</body>
+</html>

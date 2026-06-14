@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reader | MoonScans</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: #000; }
+        .reader-header { position: fixed; top: 0; width: 100%; height: 60px; z-index: 1000; display: flex; align-items: center; padding: 0 20px; transition: 0.3s; }
+        .reader-header:hover { opacity: 1; }
+        .page-loading { height: 100vh; display: flex; align-items: center; justify-content: center; color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="reader-header glass">
+        <i class="fas fa-arrow-left" onclick="history.back()" style="cursor:pointer; margin-right: 20px;"></i>
+        <div id="readerTitle">Solo Leveling - Chapter 1</div>
+    </div>
+
+    <div class="reader-container" id="readerPages">
+        <!-- Pages Injected Here -->
+    </div>
+
+    <div class="reader-controls glass">
+        <i class="fas fa-list"></i>
+        <i class="fas fa-cog" id="settingsToggle"></i>
+        <i class="fas fa-arrow-up" onclick="window.scrollTo(0,0)"></i>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const mangaId = params.get('manga');
+        const chIndex = parseInt(params.get('ch'));
+        const manga = MOCK_DATA.find(m => m.id == mangaId);
+        const chapter = manga.chapters[chIndex];
+
+        document.getElementById('readerTitle').innerText = `${manga.title} - ${chapter.title}`;
+        
+        const container = document.getElementById('readerPages');
+        chapter.pages.forEach(url => {
+            const img = document.createElement('img');
+            img.src = url;
+            img.className = 'reader-image';
+            img.loading = 'lazy';
+            container.appendChild(img);
+        });
+
+        // Save progress
+        DB.saveHistory(mangaId, chapter.id);
+    </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+:root {
+    --bg-body: #0b0e14;
+    --bg-card: rgba(23, 26, 33, 0.8);
+    --bg-glass: rgba(255, 255, 255, 0.03);
+    --accent: #8b5cf6;
+    --accent-glow: rgba(139, 92, 246, 0.5);
+    --text-main: #f1f5f9;
+    --text-dim: #94a3b8;
+    --border: rgba(255, 255, 255, 0.08);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-body); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+/* Layout Components */
+.glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+nav {
+    height: 70px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #a78bfa, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links { display: flex; gap: 30px; align-items: center; }
+.nav-links a { color: var(--text-dim); text-decoration: none; font-size: 0.95rem; transition: var(--transition); }
+.nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+
+/* Hero Carousel */
+.hero {
+    height: 500px;
+    margin-top: 70px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 40px 40px;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--bg-body) 10%, transparent);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.hero-content h1 { font-size: 3rem; line-height: 1.1; margin-bottom: 15px; }
+
+/* Manga Cards */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 40px 0 20px;
+}
+
+.manga-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px;
+}
+
+.manga-card {
+    position: relative;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.manga-card:hover { transform: translateY(-8px); }
+
+.manga-cover {
+    aspect-ratio: 2/3;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.manga-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+.manga-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    background: var(--accent);
+}
+
+.manga-info { margin-top: 12px; }
+.manga-title { font-weight: 600; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.manga-chapter { font-size: 0.8rem; color: var(--text-dim); }
+
+/* Details Page */
+.detail-banner { height: 400px; width: 100%; object-fit: cover; filter: brightness(0.4); }
+.detail-header { margin-top: -150px; display: flex; gap: 40px; position: relative; z-index: 5; }
+.detail-poster { width: 250px; aspect-ratio: 2/3; border-radius: 15px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+
+/* Reader */
+.reader-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 80px;
+}
+
+.reader-image { width: 100%; display: block; margin-bottom: 0; }
+
+.reader-controls {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 30px;
+    border-radius: 50px;
+    display: flex;
+    gap: 20px;
+    z-index: 1000;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { height: 350px; }
+    .hero-content h1 { font-size: 1.8rem; }
+    .manga-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .detail-header { flex-direction: column; align-items: center; text-align: center; }
+    .detail-poster { width: 180px; }
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        height: 60px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 1000;
+    }
+}
